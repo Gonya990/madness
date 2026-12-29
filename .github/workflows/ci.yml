@@ -21,5 +21,9 @@ jobs:
         run: npm ci
       - name: Type-check
         run: npx tsc -p tsconfig.app.json --noEmit
+      - name: Test
+        run: npm test
+      - name: Dependency audit
+        run: npm audit --audit-level=high
       - name: Build
         run: npm run build
