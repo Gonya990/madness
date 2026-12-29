@@ -15,13 +15,14 @@
 ## Быстрый старт
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:5173
 ```
 
 Прод-сборка и предпросмотр:
 
 ```bash
+npm test         # проверка автономных прототипов
 npm run build    # tsc -b && vite build → dist/
 npm run preview
 ```
@@ -40,6 +41,10 @@ project/          исходная дизайн-система (прототип
 DESIGN.md         полный дизайн-гайд (визуальные основы, компоненты)
 ```
 
+## Автономные прототипы
+
+`project/` — отдельные HTML-экспорты, не часть Vite-сборки. Локальные копии `deck-stage.js` и `support.js` нужны соответствующим экспортам; тест проверяет их синхронность. `_ds_bundle.js` используется карточками компонентов и UI-китами; не удаляйте до миграции всех ссылок.
+
 ## Стек
 
-Vite 6 · React 18 · TypeScript 5 · React Router 6 · lucide-react
+Vite 6 · React 18 · TypeScript 5 · React Router 7 · lucide-react
